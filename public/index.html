@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kite Portfolio Buddy</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #387ed1;
+      --primary-hover: #2c6cb8;
+      --accent: #ff5722;
+      --code-bg: #f1f5f9;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+    .api-key-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .api-key-wrap label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .api-key-wrap input {
+      width: 220px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .api-key-wrap input:focus,
+    .query-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    main {
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 24px;
+    }
+    .query-box {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .query-box input {
+      flex: 1;
+      border: none;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--text);
+    }
+    .query-box button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .query-box button:hover { background: var(--primary-hover); }
+    .query-box button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 24px;
+    }
+    .sample-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .sample-btn:hover {
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 24px 0 10px;
+    }
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 8px;
+      padding-left: 16px;
+    }
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .step-item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 15px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .step-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--primary);
+    }
+    details summary {
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    pre {
+      background: var(--code-bg);
+      padding: 8px 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin: 6px 0 0;
+      color: #334155;
+    }
+    .answer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 6px;
+      padding: 18px 20px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .answer-box h3, .answer-box h4 {
+      margin: 14px 0 6px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .answer-box h3:first-child, .answer-box h4:first-child { margin-top: 0; }
+    .answer-box p { margin: 0 0 10px; }
+    .answer-box p:last-child { margin-bottom: 0; }
+    .answer-box ul { margin: 6px 0 12px; padding-left: 20px; }
+    .answer-box li { margin-bottom: 4px; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .chart-card, .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .chart-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+    .bar-label { width: 88px; font-weight: 500; color: var(--text); }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: var(--code-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .bar-val { width: 52px; text-align: right; font-family: ui-monospace, monospace; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    td.num, th.num { text-align: right; font-family: ui-monospace, monospace; }
+    .pos { color: #16a34a; }
+    .neg { color: #dc2626; }
+    .action-btn {
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-hold { background: #fef3c7; color: #92400e; }
+    .action-buy { background: #dcfce7; color: #166534; }
+    .action-sell { background: #fee2e2; color: #991b1b; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: #f8fafc; }
+    .detail-panel {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+    .detail-panel h4 { margin: 0 0 4px; font-size: 0.9rem; }
+    .detail-panel p { margin: 4px 0 0; color: #334155; }
+    .error-box {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .status-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Kite Portfolio Buddy</span>
+      </div>
+      <div class="api-key-wrap">
+        <span id="kiteStatusBadge" onclick="checkKiteStatus()" title="Click to refresh Kite status" style="font-size:12px;padding:4px 8px;border-radius:999px;background:#2a2e39;color:#9ca3af;cursor:pointer;">Kite: Checking...</span>
+        <label for="apiKeyInput">Gemini Key</label>
+        <input id="apiKeyInput" type="password" placeholder="Optional if set in .env" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="query-box">
+      <input id="queryInput" type="text" placeholder="Ask about your holdings, P&L, stock quotes, or recent news..." />
+      <button id="sendBtn" onclick="sendQuery()">Run</button>
+    </div>
+
+    <div class="samples">
+      <button class="sample-btn" onclick="useSample(this.textContent)">Analyze my full Kite portfolio P&amp;L and best/worst performers</button>
+      <button class="sample-btn" onclick="useSample(this.textContent)">Check my IT sector holdings, live prices, and recent news</button>
+      <button class="sample-btn" onclick="useSample(this.textContent)">How is TATAMOTORS doing today and what news is driving it?</button>
+    </div>
+
+    <div id="output"></div>
+  </main>
+
+  <script>
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const input = document.getElementById("queryInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const output = document.getElementById("output");
+
+    apiKeyInput.value = localStorage.getItem("gemini_api_key") || "";
+    apiKeyInput.addEventListener("input", () => {
+      localStorage.setItem("gemini_api_key", apiKeyInput.value.trim());
+    });
+
+    async function checkKiteStatus() {
+      const badge = document.getElementById("kiteStatusBadge");
+      try {
+        const res = await fetch("/api/kite/status");
+        const data = await res.json();
+        if (data.loggedIn) {
+          badge.textContent = "Kite";
+          badge.title = "Connected to Zerodha Kite CLI";
+          badge.style.background = "#064e3b";
+          badge.style.color = "#34d399";
+        } else {
+          badge.textContent = "Kite: Run `kite auth login`";
+          badge.title = "Not logged in. Run `kite auth login` in your terminal, then click to refresh.";
+          badge.style.background = "#3b1d1d";
+          badge.style.color = "#f87171";
+        }
+      } catch {
+        badge.textContent = "Kite: Offline";
+      }
+    }
+
+    checkKiteStatus();
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendQuery();
+    });
+
+    function useSample(text) {
+      input.value = text;
+      sendQuery();
+    }
+
+    async function sendQuery() {
+      const query = input.value.trim();
+      if (!query) return;
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Running...";
+      output.innerHTML = `<p class="status-text">Running agent loop...</p>`;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query, apiKey: apiKeyInput.value.trim() }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+        renderResult(data);
+      } catch (err) {
+        output.innerHTML = `<div class="error-box"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Run";
+      }
+    }
+
+    function renderResult(data) {
+      const toolSteps = (data.trace || []).filter((s) => s.type === "tool_call");
+      let html = `<div class="section-label">Reasoning Chain (${toolSteps.length} tool calls)</div><div class="timeline">`;
+
+      for (const step of toolSteps) {
+        html += `
+          <div class="step-item">
+            <div class="step-meta">
+              <span>Step ${step.iteration}</span>
+              <span class="step-badge">${escapeHtml(step.toolName)}</span>
+            </div>
+            <details open>
+              <summary>Arguments &amp; Result</summary>
+              <pre>${escapeHtml(JSON.stringify({ args: step.args, result: sanitizeForDisplay(step.result) }, null, 2))}</pre>
+            </details>
+          </div>
+        `;
+      }
+
+      html += `</div><div class="section-label">Response</div>`;
+
+      const chartStep = [...toolSteps].reverse().find(
+        (s) => s.toolName === "generate_portfolio_charts" && s.result && Array.isArray(s.result.rows)
+      );
+      if (chartStep) {
+        html += renderChartsAndTable(chartStep.result.rows);
+      }
+
+      html += `<div class="answer-box">${formatMarkdown(data.finalAnswer || "")}</div>`;
+      output.innerHTML = html;
+    }
+
+    function formatMarkdown(text) {
+      const escaped = escapeHtml(text);
+      const lines = escaped.split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { html += "</ul>"; inList = false; }
+          continue;
+        }
+        const formatted = line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        if (formatted.startsWith("### ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h4>${formatted.slice(4)}</h4>`;
+        } else if (formatted.startsWith("## ") || formatted.startsWith("# ")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<h3>${formatted.replace(/^#+\s*/, "")}</h3>`;
+        } else if (/^[-*]\s+/.test(formatted)) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${formatted.replace(/^[-*]\s+/, "")}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          html += `<p>${formatted}</p>`;
+        }
+      }
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function renderChartsAndTable(rows) {
+      const maxWeight = Math.max(...rows.map((r) => r.weight_pct), 1);
+      const maxAbsPnl = Math.max(...rows.map((r) => Math.abs(r.pnl_pct)), 1);
+
+      const allocBars = rows.map((r) => `
+        <div class="bar-row">
+          <span class="bar-label">${escapeHtml(r.symbol)}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(r.weight_pct / maxWeight) * 100}%; background:#387ed1;"></div>
+          </div>
+          <span class="bar-val">${r.weight_pct}%</span>
+        </div>
+      `).join("");
+
+      const pnlBars = rows.map((r) => {
+        const color = r.pnl_pct >= 0 ? "#16a34a" : "#dc2626";
+        return `
+          <div class="bar-row">
+            <span class="bar-label">${escapeHtml(r.symbol)}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${(Math.abs(r.pnl_pct) / maxAbsPnl) * 100}%; background:${color};"></div>
+            </div>
+            <span class="bar-val ${r.pnl_pct >= 0 ? "pos" : "neg"}">${r.pnl_pct >= 0 ? "+" : ""}${r.pnl_pct}%</span>
+          </div>
+        `;
+      }).join("");
+
+      window._chartRows = rows;
+      const tableRows = rows.map((r, idx) => {
+        const action = (r.action || "HOLD").toUpperCase();
+        const cls = action.includes("BUY") ? "action-buy" : action.includes("SELL") ? "action-sell" : "action-hold";
+        return `
+          <tr class="clickable-row" onclick="showStockDetail(${idx})">
+            <td><strong>${escapeHtml(r.symbol)}</strong></td>
+            <td class="num">${r.weight_pct}%</td>
+            <td class="num ${r.pnl_pct >= 0 ? "pos" : "neg"}">${r.pnl_pct >= 0 ? "+" : ""}${r.pnl_pct}%</td>
+            <td class="num"><button class="action-btn ${cls}">${escapeHtml(action)}</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Portfolio Allocation (%)</div>
+            ${allocBars}
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Unrealized P&amp;L (%)</div>
+            ${pnlBars}
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="chart-title">Holdings Summary (click any row or action for details)</div>
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th class="num">Allocation</th><th class="num">P&amp;L</th><th class="num">Action</th></tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+          <div id="stockDetailPanel"></div>
+        </div>
+      `;
+    }
+
+    function showStockDetail(idx) {
+      const r = window._chartRows?.[idx];
+      const panel = document.getElementById("stockDetailPanel");
+      if (!r || !panel) return;
+      panel.innerHTML = `
+        <div class="detail-panel">
+          <h4>${escapeHtml(r.symbol)} — ${escapeHtml(r.action || "HOLD")}</h4>
+          <p><strong>Why:</strong> ${escapeHtml(r.reason || "")}</p>
+          ${r.details ? `<p><strong>Details:</strong> ${escapeHtml(r.details)}</p>` : ""}
+        </div>
+      `;
+    }
+
+    function sanitizeForDisplay(val) {
+      const hiddenKeys = new Set(["avg_price", "average_price", "qty", "quantity", "t1_quantity", "invested", "current", "value"]);
+      if (Array.isArray(val)) return val.map(sanitizeForDisplay);
+      if (val && typeof val === "object") {
+        const out = {};
+        for (const [k, v] of Object.entries(val)) {
+          if (!hiddenKeys.has(k)) out[k] = sanitizeForDisplay(v);
+        }
+        return out;
+      }
+      return val;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+  </script>
+</body>
+</html>

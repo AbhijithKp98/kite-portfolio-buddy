@@ -1,0 +1,9 @@
+1. Analyze my portfolio
+2. How is INFY doing in my portfolio? Should I hold, buy more, or sell for the short_term?
+3. Check my Kite holdings, fetch sentiment for my top holding, and give me a long_term verdict.
+4. Analyze all my holdings and give a medium_term verdict for each one.
+5. What is the current market sentiment for INFY and RELIANCE?
+
+
+.venv/bin/kite-portfolio-buddy --cli "Analyze my portfolio" --pdb
+

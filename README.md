@@ -24,3 +24,7 @@ A simple Agentic AI web app built for Zerodha Kite portfolio analysis:
    ```
    *(Optional: `export GEMINI_API_KEY=your_key` or enter it directly in the UI.)*
 4. Open `http://localhost:3000` in your browser.
+
+## Sample Output
+
+See [SAMPLE_RESULTS.md](./SAMPLE_RESULTS.md) for a full 3-step tool-calling trace and verdict example.

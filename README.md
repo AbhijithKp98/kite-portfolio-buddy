@@ -27,4 +27,4 @@ A simple Agentic AI web app built for Zerodha Kite portfolio analysis:
 
 ## Sample Output
 
-See [SAMPLE_RESULTS.md](./SAMPLE_RESULTS.md) for a full 3-step tool-calling trace and verdict example.
+See [docs/SAMPLE_RESULTS.md](./docs/SAMPLE_RESULTS.md) for a full 3-step tool-calling trace and verdict example.

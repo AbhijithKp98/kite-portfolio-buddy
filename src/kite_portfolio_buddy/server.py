@@ -9,11 +9,13 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from tools import TOOL_DECLARATIONS, execute_tool, run_kite_cli
+from kite_portfolio_buddy.tools import TOOL_DECLARATIONS, execute_tool, run_kite_cli
 
 def _load_dotenv() -> None:
     """Load key=value pairs from `.env` into `os.environ` if not already set."""
-    env_path = Path(__file__).parent / ".env"
+    env_path = Path.cwd() / ".env"
+    if not env_path.exists():
+        env_path = Path(__file__).resolve().parent.parent.parent / ".env"
     if not env_path.exists():
         return
     for line in env_path.read_text(encoding="utf-8").splitlines():

@@ -11,8 +11,9 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]
-kite-portfolio-buddy = "server:main"
+kite-portfolio-buddy = "kite_portfolio_buddy.server:main"
 
 [tool.setuptools]
-py-modules = ["server", "tools"]
+package-dir = {"" = "src"}
+packages = ["kite_portfolio_buddy"]
 include-package-data = true
